@@ -1,0 +1,33 @@
+# Paths are relative to the folder you run snakemake in (the repository folder).
+samples: config/samples.txt                    # one SRR accession per line (25 human sections, He et al. 2017)
+outdir: pipeline_out                          # everything new goes here, so existing results are not touched
+
+genome_url: https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.fa.gz
+gtf_url: https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_41/gencode.v41.annotation.gtf.gz
+genome_fasta: genome/hg38.fa
+gtf: genome/gencode.v41.annotation.gtf
+star_index: genome/star-index                 # built by the pipeline if missing (~30 min)
+rsem_ref: genome/rsem_hg38_gencode41/rsem_hg38_gencode41
+
+# Optional: bin folder of the conda environment, only needed if jobs do not find the tools
+# env_bin: /path/to/miniforge3/envs/rnaseq-layers/bin
+
+# mapping strategies to run and compare (remove one to skip it)
+methods: [star_rsem, star_counts, kallisto]
+kallisto_index: genome/kallisto_gencode41.idx
+kallisto_fragment_length: 200                 # assumption for single-end data; state it in the report
+kallisto_fragment_sd: 20
+sample_table: config/sample_table.csv         # individual and layer per sample (used by the analysis)
+gene_names: config/gene_names.tsv
+
+# ---- analysis:  snakemake analysis --cores 4  (every combination of the lists below is run) ----
+analysis:
+  matrices:                   # folder with the *_tpm.tsv / *_counts.tsv tables; empty = pipeline_out/matrices
+  outdir: analysis_out        # use a new folder for each variant (e.g. analysis_pure_only)
+  methods: [star_rsem, star_counts, kallisto]
+  de_tests: [ancova, deseq2]  # ancova and/or deseq2
+  corrections: [holm, BH]     # any of: holm hochberg hommel bonferroni BH BY none
+  padj_cutoff: 0.1
+  fc_cutoff: 2
+  steps: [qc, enrichment, summary]   # DE testing always runs; remove steps you do not want
+  drop_samples: []            # run accessions or sample names, e.g. [DS1_H1_04, DS1_H2_12]

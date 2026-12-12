@@ -1,0 +1,9 @@
+# large inputs and outputs: never commit these
+genome/
+pipeline_out/
+.snakemake/
+*.log
+*.fastq.gz
+*.bam
+.DS_Store
+analysis_*/

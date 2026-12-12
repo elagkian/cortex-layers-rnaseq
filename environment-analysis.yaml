@@ -1,0 +1,14 @@
+# Analysis (laptop or cluster):  conda env create -f environment-analysis.yaml   -> environment "rnaseq-layers-analysis"
+# If R with these packages is already installed, `pip install snakemake` is enough instead.
+name: rnaseq-layers-analysis
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python >=3.10
+  - snakemake =9.27
+  - r-base >=4.3
+  - r-ggplot2
+  - bioconductor-deseq2
+  - bioconductor-clusterprofiler
+  - bioconductor-org.hs.eg.db

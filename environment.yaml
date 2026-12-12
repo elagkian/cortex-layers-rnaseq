@@ -1,0 +1,13 @@
+# Preprocessing (cluster):  conda env create -f environment.yaml   -> environment "rnaseq-layers"
+name: rnaseq-layers
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python >=3.10
+  - snakemake =9.27
+  - star =2.7.11b
+  - rsem
+  - kallisto
+  - fastqc
+  - wget
